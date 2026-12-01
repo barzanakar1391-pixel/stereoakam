@@ -36,7 +36,7 @@
 
     main {
       max-width: 750px;
-      margin: 40px auto;
+      margin: 35px auto;
       padding: 20px;
     }
 
@@ -50,21 +50,15 @@
       background: #171020;
       border: 1px solid #49245f;
       border-radius: 15px;
-      padding: 25px;
-    }
-
-    .empty {
-      text-align: center;
-      color: #ccc;
-      padding: 25px 0;
+      padding: 22px;
     }
 
     .item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 12px;
       border-bottom: 1px solid #392052;
       padding: 15px 0;
     }
@@ -83,18 +77,17 @@
       cursor: pointer;
     }
 
+    .empty {
+      text-align: center;
+      color: #ccc;
+      padding: 25px 0;
+    }
+
     .total {
       margin-top: 20px;
       font-size: 19px;
       color: #d6a5ff;
       font-weight: bold;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
     }
 
     .btn {
@@ -106,19 +99,16 @@
       border-radius: 9px;
       text-decoration: none;
       cursor: pointer;
+      margin-top: 20px;
       font-size: 15px;
-    }
-
-    .btn:hover {
-      background: #b65cff;
     }
 
     footer {
       text-align: center;
       padding: 20px;
-      color: #aaa;
       background: #130d20;
-      margin-top: 50px;
+      color: #aaa;
+      margin-top: 40px;
     }
   </style>
 </head>
@@ -133,16 +123,12 @@
   <h1>🛒 سبد خرید من</h1>
 
   <div class="cart-box">
-    <div id="cartItems">
-      <p class="empty">سبد خرید شما در حال حاضر خالی است.</p>
-    </div>
+    <div id="cartItems"></div>
 
-    <div class="total" id="total">مجموع: ۰ تومان</div>
+    <div class="total" id="total"></div>
 
-    <div class="buttons">
-      <a class="btn" href="products.html">مشاهده محصولات</a>
-      <button class="btn" onclick="checkout()">ادامه و ثبت سفارش</button>
-    </div>
+    <a class="btn" href="products.html">ادامه خرید</a>
+    <button class="btn" onclick="checkout()">ثبت سفارش</button>
   </div>
 </main>
 
@@ -151,9 +137,80 @@
 </footer>
 
 <script>
-  function checkout() {
-    alert("ثبت سفارش و پرداخت هنوز فعال نشده است.");
+  function renderCart() {
+    const cart = JSON.parse(
+      localStorage.getItem('stereoCart') || '[]'
+    );
+
+    const container = document.getElementById('cartItems');
+    const totalElement = document.getElementById('total');
+
+    container.innerHTML = '';
+
+    if (cart.length === 0) {
+      container.innerHTML =
+        '<p class="empty">سبد خرید شما خالی است.</p>';
+      totalElement.textContent = 'مجموع: ۰ تومان';
+      return;
+    }
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      total += Number(item.price);
+
+      const row = document.createElement('div');
+      row.className = 'item';
+
+      const info = document.createElement('div');
+      info.innerHTML =
+        '<span class="item-name"></span><br><span></span>';
+
+      info.children[0].textContent = item.name;
+      info.children[1].textContent =
+        Number(item.price).toLocaleString('fa-IR') + ' تومان';
+
+      const removeButton = document.createElement('button');
+      removeButton.className = 'remove';
+      removeButton.textContent = 'حذف';
+      removeButton.onclick = function() {
+        removeItem(index);
+      };
+
+      row.appendChild(info);
+      row.appendChild(removeButton);
+      container.appendChild(row);
+    });
+
+    totalElement.textContent =
+      'مجموع: ' + total.toLocaleString('fa-IR') + ' تومان';
   }
+
+  function removeItem(index) {
+    const cart = JSON.parse(
+      localStorage.getItem('stereoCart') || '[]'
+    );
+
+    cart.splice(index, 1);
+    localStorage.setItem('stereoCart', JSON.stringify(cart));
+
+    renderCart();
+  }
+
+  function checkout() {
+    const cart = JSON.parse(
+      localStorage.getItem('stereoCart') || '[]'
+    );
+
+    if (cart.length === 0) {
+      alert('سبد خرید شما خالی است.');
+      return;
+    }
+
+    alert('ثبت سفارش و پرداخت آنلاین هنوز فعال نشده است.');
+  }
+
+  renderCart();
 </script>
 
 </body>
