@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محصولات | STEREOAKAM</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial;
+background:#090611;
+color:white;
+}
+header{
+background:#160c24;
+padding:20px;
+border-bottom:1px solid #7625bd;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#a348ff}
+nav a{
+color:white;
+text-decoration:none;
+margin:8px;
+}
+.hero{
+text-align:center;
+padding:55px 15px;
+background:radial-gradient(circle,#39105f,#090611 75%);
+}
+.hero h1{font-size:32px}
+.hero p{color:#cbb9dc;line-height:2}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+max-width:1000px;
+margin:35px auto;
+padding:15px;
+}
+.card{
+background:#191025;
+border:1px solid #6625a0;
+border-radius:18px;
+padding:25px;
+text-align:center;
+}
+.icon{font-size:42px}
+.card h3{color:#c28aff}
+.card p{color:#cbb9dc;line-height:2}
+.price{
+font-size:19px;
+color:#d5aaff;
+font-weight:bold;
+}
+button{
+background:#8625df;
+border:0;
+padding:12px 25px;
+border-radius:25px;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+footer{
+text-align:center;
+padding:25px;
+background:#160c24;
+color:#cbb9dc;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">STEREO<span>AKAM</span></div>
+<nav>
+<a href="index.html">خانه</a>
+<a href="products.html">محصولات</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>فروشگاه STEREOAKAM</h1>
+<p>محصولات و خدمات دیجیتال را اینجا مشاهده کنید.</p>
+</section>
+
+<section class="products">
+
+<div class="card">
+<div class="icon">🛡️</div>
+<h3>اشتراک دیجیتال</h3>
+<p>اطلاعات و مشخصات اشتراک</p>
+<div class="price">قیمت: به‌زودی</div>
+<br>
+<button onclick="alert('این محصول هنوز برای خرید فعال نشده است.')">
+مشاهده محصول
+</button>
+</div>
+
+<div class="card">
+<div class="icon">🔐</div>
+<h3>ابزار حریم خصوصی</h3>
+<p>معرفی ابزارهای قانونی حفظ حریم خصوصی</p>
+<div class="price">قیمت: به‌زودی</div>
+<br>
+<button onclick="alert('این محصول هنوز برای خرید فعال نشده است.')">
+مشاهده محصول
+</button>
+</div>
+
+<div class="card">
+<div class="icon">⭐</div>
+<h3>خدمات ویژه</h3>
+<p>خدمات دیجیتال و آنلاین</p>
+<div class="price">قیمت: به‌زودی</div>
+<br>
+<button onclick="alert('این محصول هنوز برای خرید فعال نشده است.')">
+مشاهده محصول
+</button>
+</div>
+
+</section>
+
+<footer>
+© STEREOAKAM.IR
+</footer>
+
+</body>
+</html>
