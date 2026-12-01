@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید | STEREOAKAM.IR</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #090611;
+      color: white;
+      line-height: 1.9;
+    }
+
+    header {
+      background: #130d20;
+      padding: 18px;
+      text-align: center;
+      border-bottom: 1px solid #392052;
+    }
+
+    header a {
+      color: #d6a5ff;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d6a5ff;
+      margin-bottom: 25px;
+    }
+
+    .cart-box {
+      background: #171020;
+      border: 1px solid #49245f;
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #ccc;
+      padding: 25px 0;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #392052;
+      padding: 15px 0;
+    }
+
+    .item-name {
+      color: #d6a5ff;
+      font-weight: bold;
+    }
+
+    .remove {
+      background: #762b42;
+      color: white;
+      border: 0;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 19px;
+      color: #d6a5ff;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #963be0;
+      color: white;
+      border: 0;
+      padding: 11px 18px;
+      border-radius: 9px;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      background: #b65cff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+      background: #130d20;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">STEREOAKAM.IR</a>
+</header>
+
+<main>
+  <h1>🛒 سبد خرید من</h1>
+
+  <div class="cart-box">
+    <div id="cartItems">
+      <p class="empty">سبد خرید شما در حال حاضر خالی است.</p>
+    </div>
+
+    <div class="total" id="total">مجموع: ۰ تومان</div>
+
+    <div class="buttons">
+      <a class="btn" href="products.html">مشاهده محصولات</a>
+      <button class="btn" onclick="checkout()">ادامه و ثبت سفارش</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © STEREOAKAM.IR
+</footer>
+
+<script>
+  function checkout() {
+    alert("ثبت سفارش و پرداخت هنوز فعال نشده است.");
+  }
+</script>
+
+</body>
+</html>
