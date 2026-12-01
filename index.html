@@ -2,139 +2,255 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STEREOAKAM.IR</title>
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,Arial;
-background:#090611;
-color:white;
-}
-header{
-padding:20px;
-background:#130b20;
-border-bottom:1px solid #7625bd;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
-}
-.logo{font-size:23px;font-weight:bold}
-.logo span{color:#a348ff}
-nav a{
-color:white;
-text-decoration:none;
-margin:8px;
-font-size:14px;
-}
-.hero{
-text-align:center;
-padding:85px 15px;
-background:radial-gradient(circle,#39105f,#090611 70%);
-}
-.hero h1{font-size:38px}
-.hero h1 span{color:#a348ff}
-.hero p{color:#cbb9dc;line-height:2}
-.btn{
-display:inline-block;
-background:#8625df;
-padding:13px 25px;
-border-radius:25px;
-color:white;
-text-decoration:none;
-margin-top:15px;
-}
-h2{text-align:center;margin:45px 0 25px}
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
-padding:20px;
-max-width:1000px;
-margin:auto;
-}
-.card{
-background:#191025;
-border:1px solid #6625a0;
-border-radius:16px;
-padding:25px;
-text-align:center;
-}
-.card .icon{font-size:40px;color:#b66aff}
-.card p{color:#cbb9dc;line-height:2}
-footer{
-text-align:center;
-padding:30px;
-margin-top:50px;
-background:#130b20;
-color:#bda9d1;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEREOAKAM.IR | فروشگاه و خدمات دیجیتال</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #090611;
+      color: #fff;
+      line-height: 1.9;
+    }
+
+    header {
+      background: #130d20;
+      border-bottom: 1px solid #392052;
+      padding: 15px 5%;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 23px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #b65cff;
+    }
+
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      color: #eee;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      color: #c77aff;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #963be0;
+      color: white;
+      padding: 9px 19px;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #b65cff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px;
+      background: radial-gradient(circle at top, #32134b, #090611 70%);
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #c77aff;
+    }
+
+    .hero p {
+      color: #d0c6d9;
+      margin-bottom: 25px;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    .section h2 {
+      text-align: center;
+      margin-bottom: 28px;
+      color: #d6a5ff;
+      font-size: 27px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #171020;
+      border: 1px solid #39234d;
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .card h3 {
+      color: #d6a5ff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #c9c0d0;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      color: #c77aff;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .support {
+      text-align: center;
+      background: #171020;
+      border-radius: 15px;
+      padding: 30px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #130d20;
+      color: #aaa;
+      border-top: 1px solid #392052;
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      .links {
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">STEREO<span>AKAM</span>.IR</div>
-<nav>
-<a href="#home">خانه</a>
-<a href="#products">محصولات</a>
-<a href="#prices">تعرفه‌ها</a>
-<a href="#support">پشتیبانی</a>
-</nav>
+  <nav>
+    <a class="logo" href="index.html">STEREO<span>AKAM</span>.IR</a>
+
+    <div class="links">
+      <a href="#home">صفحه اصلی</a>
+      <a href="products.html">محصولات و خدمات</a>
+      <a href="#prices">تعرفه‌ها</a>
+      <a href="#support">پشتیبانی</a>
+    </div>
+
+    <a class="btn" href="login.html">ورود / ثبت‌نام</a>
+  </nav>
 </header>
 
 <section class="hero" id="home">
-<h1>امنیت، <span>آزادی</span>، آرامش</h1>
-<p>به فروشگاه اینترنتی STEREOAKAM خوش آمدید</p>
-<p>تجربه‌ای متفاوت از خدمات دیجیتال</p>
-<a class="btn" href="#products">مشاهده محصولات</a>
+  <h1>به <span>STEREOAKAM.IR</span> خوش آمدید</h1>
+  <p>فروشگاه و ارائه خدمات دیجیتال با طراحی مدرن و پشتیبانی</p>
+  <a class="btn" href="products.html">مشاهده محصولات</a>
 </section>
 
-<h2 id="products.html">محصولات و خدمات</h2>
+<section class="section" id="services">
+  <h2>خدمات ما</h2>
 
-<section class="products">
-<div class="card">
-<div class="icon">🛡️</div>
-<h3>اشتراک‌های دیجیتال</h3>
-<p>مشاهده و بررسی اشتراک‌ها</p>
-<a class="btn" href="#prices">جزئیات</a>
-</div>
+  <div class="cards">
+    <div class="card">
+      <h3>خدمات دیجیتال</h3>
+      <p>ارائه خدمات و محصولات دیجیتال</p>
+      <a class="btn" href="products.html">مشاهده</a>
+    </div>
 
-<div class="card">
-<div class="icon">👑</div>
-<h3>اشتراک ویژه</h3>
-<p>معرفی خدمات ویژه</p>
-<a class="btn" href="#prices">جزئیات</a>
-</div>
+    <div class="card">
+      <h3>خرید آسان</h3>
+      <p>مشاهده محصولات و انتخاب خدمات موردنظر</p>
+      <a class="btn" href="products.html">شروع خرید</a>
+    </div>
 
-<div class="card">
-<div class="icon">🔐</div>
-<h3>امنیت دیجیتال</h3>
-<p>ابزارهای حفظ حریم خصوصی</p>
-<a class="btn" href="#support">جزئیات</a>
-</div>
+    <div class="card">
+      <h3>پشتیبانی</h3>
+      <p>برای راهنمایی و پاسخ به پرسش‌ها با ما در ارتباط باشید</p>
+      <a class="btn" href="#support">ارتباط با ما</a>
+    </div>
+  </div>
 </section>
 
-<section id="prices">
-<h2>تعرفه‌ها</h2>
-<p style="text-align:center;color:#cbb9dc">
-به‌زودی محصولات و قیمت‌ها اضافه می‌شوند.
-</p>
+<section class="section" id="prices">
+  <h2>تعرفه‌ها</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>پلن پایه</h3>
+      <p>مناسب شروع کار</p>
+      <div class="price">به‌زودی</div>
+    </div>
+
+    <div class="card">
+      <h3>پلن حرفه‌ای</h3>
+      <p>امکانات بیشتر برای کاربران</p>
+      <div class="price">به‌زودی</div>
+    </div>
+
+    <div class="card">
+      <h3>پلن ویژه</h3>
+      <p>خدمات اختصاصی</p>
+      <div class="price">به‌زودی</div>
+    </div>
+  </div>
 </section>
 
-<section id="support">
-<h2>پشتیبانی</h2>
-<p style="text-align:center;color:#cbb9dc">
-برای دریافت راهنمایی با پشتیبانی تماس بگیرید.
-</p>
+<section class="section" id="support">
+  <h2>پشتیبانی</h2>
+
+  <div class="support">
+    <p>برای دریافت راهنمایی و پشتیبانی با ما در ارتباط باشید.</p>
+    <p>راه‌های ارتباطی به‌زودی اضافه می‌شوند.</p>
+  </div>
 </section>
 
 <footer>
-© تمامی حقوق متعلق به STEREOAKAM.IR است.
+  © تمامی حقوق برای STEREOAKAM.IR محفوظ است.
 </footer>
 
 </body>
