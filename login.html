@@ -4,109 +4,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ورود و ثبت‌نام | STEREOAKAM</title>
+  <title>ورود و ثبت‌نام | STEREOAKAM.IR</title>
+
   <style>
+    :root {
+      --bg: #f5f0ff;
+      --card: #ffffff;
+      --header: #ffffff;
+      --text: #241333;
+      --muted: #71647d;
+      --accent: #9146cf;
+      --border: #e4d5f3;
+    }
+
+    body.dark {
+      --bg: #090611;
+      --card: #171020;
+      --header: #130d20;
+      --text: #ffffff;
+      --muted: #c9c0d0;
+      --accent: #bd79f0;
+      --border: #49245f;
+    }
+
     * {
       box-sizing: border-box;
-      font-family: Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: #100b18;
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      transition: background .25s, color .25s;
+    }
+
+    header {
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      padding: 18px;
+      text-align: center;
+    }
+
+    header a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 430px;
+      margin: 35px auto;
       padding: 20px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 420px;
-      background: #1c1428;
-      padding: 30px;
-      border-radius: 18px;
-      border: 1px solid #713bd1;
-      box-shadow: 0 0 30px #713bd133;
+    .theme-area {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 17px;
+      background: var(--accent);
+      color: white;
+      font-size: 14px;
+    }
+
+    button:hover {
+      opacity: .85;
     }
 
     h1 {
       text-align: center;
-      color: #b68aff;
-      font-size: 25px;
-    }
-
-    p {
-      text-align: center;
-      color: #aaa;
-      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 20px;
     }
 
     .tabs {
       display: flex;
       gap: 10px;
-      margin: 25px 0;
+      margin-bottom: 15px;
     }
 
     .tabs button {
       flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 9px;
-      background: #30213f;
-      color: white;
-      cursor: pointer;
     }
 
     .tabs button.active {
-      background: #813ee6;
+      background: #57258a;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    .form-card h2 {
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 18px;
     }
 
     label {
       display: block;
-      margin: 15px 0 8px;
-      color: #ddd;
-      font-size: 14px;
+      margin: 12px 0 5px;
+      color: var(--text);
     }
 
     input {
       width: 100%;
-      padding: 13px;
-      border: 1px solid #49345f;
-      border-radius: 9px;
-      background: #110c19;
-      color: white;
-      outline: none;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
     }
 
     input:focus {
-      border-color: #a66aff;
+      outline: 2px solid var(--accent);
     }
 
     .submit {
       width: 100%;
-      margin-top: 25px;
-      padding: 14px;
-      border: none;
-      border-radius: 9px;
-      background: #813ee6;
-      color: white;
+      margin-top: 20px;
       font-size: 16px;
-      cursor: pointer;
     }
 
-    .submit:hover {
-      background: #985cf0;
+    .description {
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      margin-top: 15px;
     }
 
     .back {
       display: block;
       text-align: center;
-      margin-top: 20px;
-      color: #b68aff;
+      margin-top: 25px;
+      color: var(--accent);
       text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--header);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
     }
 
     .hidden {
@@ -114,67 +169,137 @@
     }
   </style>
 </head>
+
 <body>
 
-  <div class="container">
-    <h1>STEREOAKAM</h1>
-    <p>به فروشگاه ما خوش آمدید</p>
+<header>
+  <a href="index.html">STEREOAKAM.IR</a>
+</header>
 
-    <div class="tabs">
-      <button id="loginTab" class="active" onclick="showLogin()">ورود</button>
-      <button id="registerTab" onclick="showRegister()">ثبت‌نام</button>
-    </div>
+<main>
 
-    <form id="loginForm">
-      <label>ایمیل یا نام کاربری</label>
-      <input type="text" placeholder="ایمیل یا نام کاربری">
-
-      <label>رمز عبور</label>
-      <input type="password" placeholder="رمز عبور">
-
-      <button class="submit" type="button"
-        onclick="alert('ورود هنوز فعال نشده است')">
-        ورود به حساب
-      </button>
-    </form>
-
-    <form id="registerForm" class="hidden">
-      <label>نام و نام خانوادگی</label>
-      <input type="text" placeholder="نام شما">
-
-      <label>ایمیل</label>
-      <input type="email" placeholder="example@email.com">
-
-      <label>رمز عبور</label>
-      <input type="password" placeholder="رمز عبور">
-
-      <button class="submit" type="button"
-        onclick="alert('ثبت‌نام هنوز فعال نشده است')">
-        ساخت حساب کاربری
-      </button>
-    </form>
-
-    <a class="back"
-      href="https://barzanakari1391-pixel.github.io/stereoakam/">
-      بازگشت به صفحه اصلی
-    </a>
+  <div class="theme-area">
+    <button id="themeButton" onclick="toggleTheme()">
+      🌙 حالت تاریک
+    </button>
   </div>
 
-  <script>
-    function showLogin() {
-      document.getElementById("loginForm").classList.remove("hidden");
-      document.getElementById("registerForm").classList.add("hidden");
-      document.getElementById("loginTab").classList.add("active");
-      document.getElementById("registerTab").classList.remove("active");
-    }
+  <h1>حساب کاربری</h1>
 
-    function showRegister() {
-      document.getElementById("registerForm").classList.remove("hidden");
-      document.getElementById("loginForm").classList.add("hidden");
-      document.getElementById("registerTab").classList.add("active");
-      document.getElementById("loginTab").classList.remove("active");
-    }
-  </script>
+  <div class="tabs">
+    <button id="loginTab" class="active" onclick="showLogin()">
+      ورود
+    </button>
+
+    <button id="registerTab" onclick="showRegister()">
+      ثبت‌نام
+    </button>
+  </div>
+
+  <div class="form-card" id="loginForm">
+    <h2>ورود به حساب</h2>
+
+    <form onsubmit="login(event)">
+      <label for="loginEmail">ایمیل یا نام کاربری</label>
+      <input id="loginEmail" type="text"
+        placeholder="ایمیل یا نام کاربری" required>
+
+      <label for="loginPassword">رمز عبور</label>
+      <input id="loginPassword" type="password"
+        placeholder="رمز عبور" required>
+
+      <button class="submit" type="submit">
+        ورود به سایت
+      </button>
+    </form>
+
+    <p class="description">
+      برای ورود، اطلاعات حساب خود را وارد کن.
+    </p>
+  </div>
+
+  <div class="form-card hidden" id="registerForm">
+    <h2>ساخت حساب جدید</h2>
+
+    <form onsubmit="register(event)">
+      <label for="fullName">نام و نام خانوادگی</label>
+      <input id="fullName" type="text"
+        placeholder="نام کامل" required>
+
+      <label for="registerEmail">ایمیل</label>
+      <input id="registerEmail" type="email"
+        placeholder="example@email.com" required>
+
+      <label for="registerPassword">رمز عبور</label>
+      <input id="registerPassword" type="password"
+        placeholder="حداقل ۶ کاراکتر" minlength="6" required>
+
+      <button class="submit" type="submit">
+        ثبت‌نام
+      </button>
+    </form>
+
+    <p class="description">
+      با ساخت حساب می‌توانی از امکانات سایت استفاده کنی.
+    </p>
+  </div>
+
+  <a class="back" href="index.html">
+    بازگشت به صفحه اصلی
+  </a>
+
+</main>
+
+<footer>
+  © STEREOAKAM.IR
+</footer>
+
+<script>
+  function applyTheme(theme) {
+    document.body.classList.toggle('dark', theme === 'dark');
+
+    document.getElementById('themeButton').textContent =
+      theme === 'dark' ? '☀️ حالت روشن' : '🌙 حالت تاریک';
+  }
+
+  function toggleTheme() {
+    const current =
+      document.body.classList.contains('dark') ? 'dark' : 'light';
+
+    const next = current === 'dark' ? 'light' : 'dark';
+
+    localStorage.setItem('stereoTheme', next);
+    applyTheme(next);
+  }
+
+  applyTheme(localStorage.getItem('stereoTheme') || 'light');
+
+  function showLogin() {
+    document.getElementById('loginForm').classList.remove('hidden');
+    document.getElementById('registerForm').classList.add('hidden');
+
+    document.getElementById('loginTab').classList.add('active');
+    document.getElementById('registerTab').classList.remove('active');
+  }
+
+  function showRegister() {
+    document.getElementById('registerForm').classList.remove('hidden');
+    document.getElementById('loginForm').classList.add('hidden');
+
+    document.getElementById('registerTab').classList.add('active');
+    document.getElementById('loginTab').classList.remove('active');
+  }
+
+  function login(event) {
+    event.preventDefault();
+    alert('ورود واقعی هنوز به سیستم حساب کاربری متصل نشده است.');
+  }
+
+  function register(event) {
+    event.preventDefault();
+    alert('ثبت‌نام واقعی هنوز به پایگاه داده متصل نشده است.');
+  }
+</script>
 
 </body>
 </html>
