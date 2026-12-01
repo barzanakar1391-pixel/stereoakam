@@ -7,11 +7,7 @@
   <title>محصولات | STEREOAKAM.IR</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: Tahoma, Arial, sans-serif;
@@ -23,8 +19,8 @@
     header {
       background: #130d20;
       padding: 18px;
-      border-bottom: 1px solid #392052;
       text-align: center;
+      border-bottom: 1px solid #392052;
     }
 
     header a {
@@ -34,7 +30,7 @@
       font-weight: bold;
     }
 
-    .container {
+    main {
       max-width: 1000px;
       margin: auto;
       padding: 35px 20px;
@@ -66,19 +62,20 @@
       text-align: center;
     }
 
-    .icon {
-      font-size: 45px;
-      margin-bottom: 10px;
-    }
+    .icon { font-size: 45px; }
 
     h2 {
       color: #d6a5ff;
       font-size: 20px;
-      margin-bottom: 10px;
+      margin: 10px 0;
     }
 
-    .card p {
-      color: #ccc;
+    .card p { color: #ccc; margin-bottom: 12px; }
+
+    .price {
+      color: #d6a5ff;
+      font-size: 19px;
+      font-weight: bold;
       margin-bottom: 15px;
     }
 
@@ -87,28 +84,36 @@
       color: white;
       border: 0;
       border-radius: 9px;
-      padding: 11px 22px;
-      font-size: 15px;
+      padding: 11px 18px;
       cursor: pointer;
+      font-size: 15px;
     }
 
-    button:hover {
-      background: #b65cff;
+    button:hover { background: #b65cff; }
+
+    .cart-link {
+      display: block;
+      width: fit-content;
+      margin: 30px auto;
+      background: #963be0;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 9px;
+      text-decoration: none;
     }
 
     .back {
       display: block;
-      width: fit-content;
-      margin: 35px auto;
+      text-align: center;
       color: #d6a5ff;
-      text-decoration: none;
+      margin: 20px;
     }
 
     footer {
       text-align: center;
       padding: 20px;
-      color: #aaa;
       background: #130d20;
+      color: #aaa;
     }
   </style>
 </head>
@@ -119,48 +124,66 @@
   <a href="index.html">STEREOAKAM.IR</a>
 </header>
 
-<main class="container">
-  <h1>محصولات و خدمات ما</h1>
-  <p class="intro">محصول و خدمات موردنظر خود را انتخاب کنید.</p>
+<main>
+  <h1>محصولات و خدمات</h1>
+  <p class="intro">محصول موردنظرت رو انتخاب کن و به سبد خرید اضافه کن.</p>
 
   <div class="products">
 
     <div class="card">
       <div class="icon">💎</div>
       <h2>خدمات دیجیتال</h2>
-      <p>ارائه خدمات متنوع دیجیتال</p>
-      <button onclick="alert('این محصول هنوز فعال نشده است')">
-        مشاهده محصول
+      <p>محصول شماره یک</p>
+      <div class="price">۱۰۰٬۰۰۰ تومان</div>
+      <button onclick="addToCart('خدمات دیجیتال', 100000)">
+        افزودن به سبد خرید
       </button>
     </div>
 
     <div class="card">
       <div class="icon">🚀</div>
       <h2>سرویس ویژه</h2>
-      <p>خدمات ویژه برای کاربران</p>
-      <button onclick="alert('این محصول هنوز فعال نشده است')">
-        مشاهده محصول
+      <p>محصول شماره دو</p>
+      <div class="price">۲۰۰٬۰۰۰ تومان</div>
+      <button onclick="addToCart('سرویس ویژه', 200000)">
+        افزودن به سبد خرید
       </button>
     </div>
 
     <div class="card">
       <div class="icon">⭐</div>
       <h2>اشتراک ویژه</h2>
-      <p>اشتراک خدمات سایت</p>
-      <button onclick="alert('این محصول هنوز فعال نشده است')">
-        مشاهده محصول
+      <p>محصول شماره سه</p>
+      <div class="price">۳۰۰٬۰۰۰ تومان</div>
+      <button onclick="addToCart('اشتراک ویژه', 300000)">
+        افزودن به سبد خرید
       </button>
     </div>
 
   </div>
 
-  <a class="back" href="index.html">← بازگشت به صفحه اصلی</a>
+  <a class="cart-link" href="cart.html">🛒 مشاهده سبد خرید</a>
+  <a class="back" href="index.html">بازگشت به صفحه اصلی</a>
 </main>
 
-<footer>
-  © STEREOAKAM.IR
-</footer>
+<footer>© STEREOAKAM.IR</footer>
+
+<script>
+  function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem('stereoCart') || '[]');
+
+    cart.push({
+      name: name,
+      price: price
+    });
+
+    localStorage.setItem('stereoCart', JSON.stringify(cart));
+
+    alert(name + ' به سبد خرید اضافه شد!');
+  }
+</script>
 
 </body>
 </html>
 
+ 
