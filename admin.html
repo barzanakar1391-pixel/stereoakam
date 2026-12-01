@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت | STEREOAKAM.IR</title>
+
+  <style>
+    :root {
+      --bg: #f5f0ff;
+      --card: #fff;
+      --text: #241333;
+      --muted: #71647d;
+      --accent: #9146cf;
+      --border: #e4d5f3;
+    }
+
+    body.dark {
+      --bg: #090611;
+      --card: #171020;
+      --text: #fff;
+      --muted: #c9c0d0;
+      --accent: #bd79f0;
+      --border: #49245f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      transition: .25s;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px;
+      text-align: center;
+    }
+
+    header h2 {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 25px 15px;
+    }
+
+    .top {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 15px;
+      font-family: inherit;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    button:hover {
+      opacity: .85;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1, h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .product {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .delete {
+      background: #d94343;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      color: var(--accent);
+      margin: 20px;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>STEREOAKAM.IR</h2>
+  <p>پنل مدیریت سایت</p>
+</header>
+
+<main>
+
+  <div class="top">
+    <button onclick="toggleTheme()" id="themeButton">
+      🌙 حالت تاریک
+    </button>
+  </div>
+
+  <section class="card" id="loginBox">
+    <h1>🔐 ورود مدیر</h1>
+    <p>برای مشاهده پنل، رمز نمایشی را وارد کن.</p>
+
+    <input id="adminPassword" type="password"
+      placeholder="رمز نمایشی پنل">
+
+    <button onclick="adminLogin()">ورود به پنل</button>
+
+    <p class="note">
+      این قفل فقط نمایشی است و امنیت واقعی ایجاد نمی‌کند.
+    </p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+
+    <div class="card">
+      <h1>👋 خوش آمدی مدیر!</h1>
+      <p>به پنل مدیریت STEREOAK.IR خوش آمدی.</p>
+    </div>
+
+    <div class="card">
+      <h3>➕ افزودن محصول</h3>
+
+      <input id="productName" type="text"
+        placeholder="نام محصول">
+
+      <input id="productPrice" type="number"
+        placeholder="قیمت به تومان">
+
+      <button onclick="addProduct()">افزودن محصول</button>
+    </div>
+
+    <div class="card">
+      <h3>📦 محصولات سایت</h3>
+      <div id="productList"></div>
+    </div>
+
+    <div class="card">
+      <h3>🛒 سفارش‌های ثبت‌شده در این مرورگر</h3>
+      <div id="orderList"></div>
+      <p class="note">
+        این بخش فقط سبدهای خرید ذخیره‌شده در همین مرورگر را نشان می‌دهد؛
+        سفارش‌های مشتریان دیگر قابل مشاهده نیستند.
+      </p>
+    </div>
+
+    <button onclick="adminLogout()">خروج از پنل</button>
+
+  </section>
+
+  <a class="back" href="index.html">بازگشت به سایت</a>
+
+</main>
+
+<script>
+  function applyTheme(theme) {
+    document.body.classList.toggle('dark', theme === 'dark');
+
+    document.getElementById('themeButton').textContent =
+      theme === 'dark' ? '☀️ حالت روشن' : '🌙 حالت تاریک';
+  }
+
+  function toggleTheme() {
+    const current =
+      document.body.classList.contains('dark') ? 'dark' : 'light';
+
+    const next = current === 'dark' ? 'light' : 'dark';
+
+    localStorage.setItem('stereoTheme', next);
+    applyTheme(next);
+  }
+
+  applyTheme(localStorage.getItem('stereoTheme') || 'light');
+
+  // رمز نمایشی پنل؛ برای امنیت واقعی مناسب نیست.
+  const DEMO_PASSWORD = '123456';
+
+  function adminLogin() {
+    const password =
+      document.getElementById('adminPassword').value;
+
+    if (password === DEMO_PASSWORD) {
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+
+      renderProducts();
+      renderOrders();
+    } else {
+      alert('رمز واردشده اشتباه است!');
+    }
+  }
+
+  function adminLogout() {
+    document.getElementById('dashboard').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+    document.getElementById('adminPassword').value = '';
+  }
+
+  function getProducts() {
+    return JSON.parse(localStorage.getItem('stereoProducts') || 'null') || [
+      { name: 'خدمات دیجیتال', price: 100000 },
+      { name: 'سرویس ویژه', price: 200000 },
+      { name: 'اشتراک ویژه', price: 300000 }
+    ];
+  }
+
+  function saveProducts(products) {
+    localStorage.setItem('stereoProducts', JSON.stringify(products));
+  }
+
+  function addProduct() {
+    const name = document.getElementById('productName').value.trim();
+    const price = Number(document.getElementById('productPrice').value);
+
+    if (!name || !Number.isFinite(price) || price <= 0) {
+      alert('نام و قیمت معتبر وارد کن.');
+      return;
+    }
+
+    const products = getProducts();
+    products.push({ name: name, price: price });
+
+    saveProducts(products);
+
+    document.getElementById('productName').value = '';
+    document.getElementById('productPrice').value = '';
+
+    renderProducts();
+    alert('محصول در فهرست محلی پنل اضافه شد.');
+  }
+
+  function renderProducts() {
+    const products = getProducts();
+    const list = document.getElementById('productList');
+
+    list.innerHTML = '';
+
+    if (products.length === 0) {
+      list.textContent = 'هنوز محصولی اضافه نشده است.';
+      return;
+    }
+
+    products.forEach(function(product, index) {
+      const row = document.createElement('div');
+      row.className = 'product';
+
+      const info = document.createElement('span');
+      info.textContent = product.name + ' — ' +
+        Number(product.price).toLocaleString('fa-IR') + ' تومان';
+
+      const remove = document.createElement('button');
+      remove.className = 'delete';
+      remove.textContent = 'حذف';
+
+      remove.onclick = function() {
+        const updated = getProducts();
+        updated.splice(index, 1);
+        saveProducts(updated);
+        renderProducts();
+      };
+
+      row.appendChild(info);
+      row.appendChild(remove);
+      list.appendChild(row);
+    });
+  }
+
+  function renderOrders() {
+    const list = document.getElementById('orderList');
+    const cart = JSON.parse(localStorage.getItem('stereoCart') || '[]');
+
+    list.innerHTML = '';
+
+    if (cart.length === 0) {
+      list.textContent = 'سبد خرید این مرورگر خالی است.';
+      return;
+    }
+
+    cart.forEach(function(item) {
+      const row = document.createElement('p');
+      row.textContent = item.name + ' — ' +
+        Number(item.price).toLocaleString('fa-IR') + ' تومان';
+      list.appendChild(row);
+    });
+  }
+</script>
+
+</body>
+</html>
